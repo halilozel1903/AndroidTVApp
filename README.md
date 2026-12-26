@@ -9,7 +9,9 @@
 
 A complete Android TV app in about 600 lines of Kotlin: browse, details, search and video playback with the [Leanback](https://developer.android.com/training/tv/playback/leanback) library and Media3. It plays eight open movies of the Blender Foundation, so everything on the screen is real and free to use.
 
-<!-- shots -->
+| Rows of open movies | Details | Player | Search |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="220" alt="Rows of open movies"> | <img src="docs/screenshots/details.png" width="220" alt="Details"> | <img src="docs/screenshots/playing.png" width="220" alt="Player"> | <img src="docs/screenshots/search.png" width="220" alt="Search"> |
 
 ## Features
 
