@@ -14,9 +14,9 @@ sleep 2
 shot home "Coffee Run"
 
 keys DPAD_LEFT DPAD_CENTER
-wait_for "More movies"
+wait_for "A young woman crosses"
 sleep 3
-shot details "Watch"
+shot details "Sintel"
 
 keys DPAD_CENTER
 sleep 40
@@ -31,9 +31,9 @@ fi
 for _ in 1 2 3; do
   keys BACK
   sleep 2
-  if ui | grep -qF "More movies"; then break; fi
+  if ui | grep -qF "A young woman crosses"; then break; fi
 done
-wait_for "More movies"
+wait_for "A young woman crosses"
 keys BACK
 wait_for "Coffee Run"
 
