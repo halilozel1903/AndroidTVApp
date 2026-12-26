@@ -1,12 +1,6 @@
-## Summary
+## What changes and why
 
-<!-- What does this PR change and why? Keep scope aligned with the Leanback TV sample. -->
+## How it was tested
 
-## Test plan
-
-- [ ] `./gradlew assembleDebug`
-- [ ] Verified on Android TV emulator or device (describe):
-
-## Screenshots (optional)
-
-<!-- TV UI changes only -->
+- [ ] `./gradlew assembleDebug lintDebug testDebugUnitTest`
+- [ ] On a TV or a TV emulator, with the D-pad only
