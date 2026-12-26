@@ -6,8 +6,10 @@ keys() { for key in "$@"; do adb shell input keyevent "KEYCODE_$key"; sleep 1; d
 
 adb shell pm grant "$PKG" android.permission.RECORD_AUDIO
 launch
-wait_for "Sintel"
+# The menu has the focus first, and the cards show their titles once the focus is on them.
+wait_for "Science fiction"
 keys DPAD_RIGHT DPAD_DOWN DPAD_RIGHT
+wait_for "Coffee Run"
 sleep 2
 shot home "Coffee Run"
 
@@ -25,8 +27,15 @@ if adb logcat -d | grep -q "PlaybackException"; then
   adb logcat -d | grep -A 5 "PlaybackException" | head -30
   exit 1
 fi
-keys BACK BACK
-wait_for "Sintel"
+# The first press can close the controls instead of the player.
+for _ in 1 2 3; do
+  keys BACK
+  sleep 2
+  if ui | grep -qF "More movies"; then break; fi
+done
+wait_for "More movies"
+keys BACK
+wait_for "Coffee Run"
 
 # Up from the first row is the search button.
 keys DPAD_UP DPAD_UP DPAD_CENTER
