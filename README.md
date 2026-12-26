@@ -1,169 +1,73 @@
 # Android TV App
 
-[![Android CI](https://github.com/halilozel1903/AndroidTVApp/actions/workflows/android-ci.yml/badge.svg)](https://github.com/halilozel1903/AndroidTVApp/actions/workflows/android-ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2D2D2D?style=flat-square&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Java](https://img.shields.io/badge/Java-17-2D2D2D?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![AndroidX Leanback](https://img.shields.io/badge/AndroidX%20Leanback-1.2.0-2D2D2D?style=flat-square&logo=android&logoColor=3DDC84)](https://developer.android.com/jetpack/androidx/releases/leanback)
+[![CI](https://github.com/halilozel1903/AndroidTVApp/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/AndroidTVApp/actions/workflows/ci.yml)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white)
+![Leanback 1.2](https://img.shields.io/badge/Leanback-1.2-3DDC84?logo=androidtv&logoColor=white)
+![Media3 1.11](https://img.shields.io/badge/Media3-1.11-4285F4)
+![minSdk 26](https://img.shields.io/badge/minSdk-26-3DDC84?logo=android&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[![minSdk](https://img.shields.io/badge/minSdk-24-2D2D2D?style=flat-square&logo=android&logoColor=3DDC84)](app/build.gradle)
-[![compileSdk](https://img.shields.io/badge/compileSdk-35-2D2D2D?style=flat-square&logo=android&logoColor=3DDC84)](app/build.gradle)
-[![targetSdk](https://img.shields.io/badge/targetSdk-35-2D2D2D?style=flat-square&logo=android&logoColor=3DDC84)](app/build.gradle)
-[![AGP](https://img.shields.io/badge/AGP-8.7.3-2D2D2D?style=flat-square&logo=androidstudio&logoColor=white)](build.gradle)
-[![Gradle](https://img.shields.io/badge/Gradle-8.9-2D2D2D?style=flat-square&logo=gradle&logoColor=white)](gradle/wrapper/gradle-wrapper.properties)
-[![Version catalog](https://img.shields.io/badge/Version%20catalog-libs.versions.toml-2D2D2D?style=flat-square&logo=gradle&logoColor=white)](gradle/libs.versions.toml)
+A complete Android TV app in about 600 lines of Kotlin: browse, details, search and video playback with the [Leanback](https://developer.android.com/training/tv/playback/leanback) library and Media3. It plays eight open movies of the Blender Foundation, so everything on the screen is real and free to use.
 
-Sample [AndroidX Leanback](https://developer.android.com/training/tv/start/start) app for Android TV: browse rows, poster cards, a details screen with related items, and D-pad–friendly navigation. Use it to learn TV UI patterns—not as a production streaming product.
-
-### Scope
-
-| Included | Not included |
-|----------|----------------|
-| Leanback browse home (Movies grid + Series card row) | Video playback, DRM, or live streaming |
-| Details screen with related-videos row (sample data) | User accounts, auth, or a backend API |
-| Sample catalog in [`app/src/main/assets/catalog.json`](app/src/main/assets/catalog.json) with bundled posters | Production content licensing or CDN integration |
-| Focus-driven backgrounds via `PicassoBackgroundManager` | Kotlin, Compose-first UI, or multi-module architecture |
-| Leanback **Settings** (search icon) — poster fallback, background delay, version | Analytics, ads, or store distribution setup |
-| Splash screen API + release R8/shrink (sample ProGuard rules) | Baseline Profile / Macrobenchmark harness |
-| Sample error screen from the Movies row | |
+| Rows of open movies | Details | Player | Search |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="220" alt="Rows of open movies"> | <img src="docs/screenshots/details.png" width="220" alt="Details"> | <img src="docs/screenshots/playing.png" width="220" alt="Player"> | <img src="docs/screenshots/search.png" width="220" alt="Search"> |
 
 ## Features
 
-- **Browse home** — Leanback `BrowseFragment` with a *Movies* text grid row and a *Series* card row.
-- **Details** — Full-width overview for a selected series, plus a related-videos row (sample data).
-- **Dynamic backgrounds** — Background art updates when rows and cards are focused (`PicassoBackgroundManager`).
-- **Error flow** — Selecting *ErrorFragment* in the Movies row opens a sample error screen.
-- **Settings** — Opens from the browse **search** affordance; `LeanbackPreferenceFragmentCompat` toggles network poster fallback and background cross-fade delay.
-- **Splash screen** — AndroidX SplashScreen on cold start for main, details, error, and settings flows.
-- **TV-only** — Declares `leanback` as required, landscape activities, optional gamepad, and `LEANBACK_LAUNCHER`.
+- **Browse:** a row for each genre, a menu on the left, and a background that follows the focus.
+- **Details:** description, credits, a Watch button and more movies. The picture of the card flies to its new place.
+- **Playback:** play, pause, jump 10 seconds and seek with the remote control. It continues where you were after you leave the app for a moment, and says what is wrong when a movie can't be played.
+- **Search:** by title, genre or year, with the keyboard or the microphone.
+- Made for the D-pad, with a banner for the TV launcher.
 
-## Requirements
+## Run it
 
-| Tool | Version |
-|------|---------|
-| JDK | 17 |
-| Android Gradle Plugin | 8.7.3 ([`gradle/libs.versions.toml`](gradle/libs.versions.toml)) |
-| Gradle | 8.9 (wrapper) |
-| Android SDK | API 35 (`compileSdk` / `targetSdk`) |
-| Minimum device API | 24 |
+1. Clone the repository and open it in Android Studio.
+2. In the Device Manager, create a TV device, for example Television (1080p).
+3. Press Run.
 
-Install [Android Studio](https://developer.android.com/studio) (recommended) or the [command-line SDK tools](https://developer.android.com/studio#command-tools). Set `sdk.dir` in `local.properties` (Android Studio creates this automatically).
+Or in the terminal, with JDK 21: `./gradlew installDebug`
 
-## Setup
+## How it is built
 
-1. Clone the repository.
-2. Open the project in Android Studio, or ensure `local.properties` points at your SDK:
+| File | What it does |
+|---|---|
+| [`MovieCatalog.kt`](app/src/main/java/com/halil/ozel/androidtvapp/MovieCatalog.kt) | The movies, search and related movies. Replace it to show your own. |
+| [`BrowseFragment.kt`](app/src/main/java/com/halil/ozel/androidtvapp/BrowseFragment.kt) | The rows of the home screen |
+| [`CardPresenter.kt`](app/src/main/java/com/halil/ozel/androidtvapp/CardPresenter.kt) | One card. A presenter is to Leanback what an adapter is to a RecyclerView. |
+| [`Background.kt`](app/src/main/java/com/halil/ozel/androidtvapp/Background.kt) | The picture behind the rows |
+| [`DetailsFragment.kt`](app/src/main/java/com/halil/ozel/androidtvapp/DetailsFragment.kt) | The screen of a movie |
+| [`PlaybackFragment.kt`](app/src/main/java/com/halil/ozel/androidtvapp/PlaybackFragment.kt) | Connects the Media3 player with the controls of Leanback |
+| [`SearchFragment.kt`](app/src/main/java/com/halil/ozel/androidtvapp/SearchFragment.kt) | Search |
 
-   ```properties
-   sdk.dir=/path/to/Android/sdk
-   ```
+Leanback is stable, and many TV apps use it. For a new app, Google recommends [Compose for TV](https://developer.android.com/training/tv/playback/compose). You can see that in [AndroidTVMovieParadise](https://github.com/halilozel1903/AndroidTVMovieParadise).
 
-3. Sync Gradle and download dependencies.
-
-## Build and run
-
-### Command line
+## Tests
 
 ```bash
-./gradlew assembleDebug
+./gradlew testDebugUnitTest
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/`.
+The tests check the catalog and open the screens with Robolectric. In CI, a TV emulator also goes through the app with the keys of a remote control, plays Sintel and takes the screenshots on this page.
 
-Release build (signing is optional; see [Release signing](#release-signing)):
+## Credits
 
-```bash
-./gradlew assembleRelease
-```
+The movies and their pictures are made by the [Blender Foundation and Blender Studio](https://studio.blender.org/films/) and are free to use under Creative Commons Attribution.
 
-### Android TV emulator
+| Movie | License |
+|---|---|
+| [Charge](https://studio.blender.org/projects/charge/), [Coffee Run](https://studio.blender.org/projects/coffee-run/), [Hero](https://studio.blender.org/projects/hero/), [Sprite Fright](https://studio.blender.org/projects/sprite-fright/), [Wing It!](https://studio.blender.org/projects/wing-it/), [The Daily Dweebs](https://studio.blender.org/projects/dailydweebs/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Sintel](https://studio.blender.org/projects/sintel/), [Tears of Steel](https://studio.blender.org/projects/tears-of-steel/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
-1. In Android Studio: **Tools → Device Manager → Create device**.
-2. Choose a **TV** hardware profile (for example Android TV (1080p)).
-3. Select a system image with API 24 or higher (API 35 matches this project).
-4. Run the **app** configuration on the TV emulator.
-
-### Physical Android TV
-
-Enable [developer options and USB debugging](https://developer.android.com/studio/debug/dev-options) on the device, connect via ADB, and install the debug APK:
-
-```bash
-adb install app/build/outputs/apk/debug/app-debug.apk
-```
-
-The app appears in the Android TV launcher under **AndroidTVTutorial** (see `app_name` in `strings.xml`).
-
-## Architecture overview
-
-```
-MainActivity
-  └── MainFragment (BrowseFragment)
-        ├── Movies row — grid text items (includes ErrorFragment demo)
-        └── Series row — Movie cards → DetailsActivity
-
-DetailsActivity
-  └── VideoDetailsFragment (DetailsFragment)
-        ├── Details overview (poster, title, studio, description)
-        └── Related videos row (sample Movie list)
-
-ErrorActivity
-  └── ErrorFragment (sample error UI)
-
-SettingsActivity (search on browse)
-  └── SettingsFragment (Leanback preferences)
-```
-
-| Component | Role |
-|-----------|------|
-| `MainFragment` | Builds browse rows and handles focus / click navigation. |
-| `MovieCatalog` | Loads series metadata and poster URLs from `assets/catalog.json`. |
-| `CardPresenter` | Leanback presenter for series poster cards. |
-| `VideoDetailsFragment` | Loads poster bitmaps on a background executor and builds the details UI. |
-| `PicassoBackgroundManager` | Cross-fades background images on the browse and details screens. |
-| `Movie` | Serializable model passed to the details screen via intent extras. |
-| `AppPreferences` | Default shared preferences backing the settings screen. |
-| `TvUi` | Splash screen install and `WindowCompat` decor setup. |
-
-Package: `com.example.androidtvapp`. Application ID: `com.example.androidtvapp` (configurable in `app/build.gradle`).
-
-## Configuration
-
-- **App label** — `app/src/main/res/values/strings.xml` (`app_name`).
-- **Sample content** — Edit `app/src/main/assets/catalog.json` and files under `app/src/main/assets/posters/`. See [docs/SAMPLE_CONTENT.md](docs/SAMPLE_CONTENT.md).
-- **Theming** — Leanback theme in `res/values/styles.xml` and colors in `colors.xml`.
-- **ProGuard / R8** — Release builds use minify + resource shrink; rules in `app/proguard-rules.pro`.
-- **Dependencies** — Centralized in [`gradle/libs.versions.toml`](gradle/libs.versions.toml) (Gradle Version Catalog).
-
-### Release signing
-
-Debug builds use the default debug keystore. Release builds are unsigned until you configure signing:
-
-1. Copy `keystore.properties.example` to `keystore.properties` (gitignored) and fill in paths and passwords, **or**
-2. Export `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
-
-Do not commit keystores or passwords. Generate your own release keystore locally when you publish.
-
-## Screenshots
-
-Browse and details flows on Android TV:
-
-| Movies browse | Series row |
-|---------------|------------|
-| ![Movies browse](docs/screenshots/pic1.png) | ![Series row](docs/screenshots/pic2.png) |
-
-| Series cards | Details |
-|--------------|---------|
-| ![Series cards](docs/screenshots/pic3.png) | ![Details](docs/screenshots/pic8.png) |
-
-Additional captures: `docs/screenshots/`.
+The videos stream from Wikimedia Commons and from the public test files of the Shaka Player.
 
 ## Contributing
 
-Issues and pull requests are welcome. For larger changes, open an issue first to discuss scope. Keep changes focused and match existing Java / Leanback patterns.
+Issues and pull requests are welcome.
+
+If this project helps you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
-
-## Acknowledgments
-
-Bundled posters and optional network fallbacks are documented in [docs/SAMPLE_CONTENT.md](docs/SAMPLE_CONTENT.md). Replace sample art with licensed assets in derivative work.
+The code is available under the [MIT License](LICENSE).

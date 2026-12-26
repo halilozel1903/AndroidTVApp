@@ -2,57 +2,41 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only for searching with the voice -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
-
     <uses-feature
         android:name="android.software.leanback"
         android:required="true" />
 
-    <uses-feature
-        android:name="android.hardware.gamepad"
-        android:required="false" />
-
     <application
         android:allowBackup="true"
-        android:banner="@drawable/app_icon_your_company"
-        android:enableOnBackInvokedCallback="true"
+        android:banner="@drawable/banner"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Leanback">
+        android:theme="@style/Theme.OpenMovies">
         <activity
             android:name=".MainActivity"
-            android:exported="true"
-            android:icon="@drawable/app_icon_your_company"
-            android:logo="@drawable/app_icon_your_company"
-            android:screenOrientation="landscape"
-            android:theme="@style/Theme.App.Starting">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
         <activity
             android:name=".DetailsActivity"
-            android:exported="false"
-            android:label="@string/title_activity_details"
-            android:screenOrientation="landscape"
-            android:theme="@style/Theme.App.Starting" />
+            android:theme="@style/Theme.OpenMovies.Details" />
+        <activity android:name=".PlaybackActivity" />
         <activity
-            android:name=".ErrorActivity"
-            android:exported="false"
-            android:screenOrientation="landscape"
-            android:theme="@style/Theme.App.Starting" />
-        <activity
-            android:name=".SettingsActivity"
-            android:exported="false"
-            android:label="@string/settings_title"
-            android:screenOrientation="landscape"
-            android:theme="@style/Theme.App.Settings" />
+            android:name=".SearchActivity"
+            android:label="@string/search" />
     </application>
 
 </manifest>
